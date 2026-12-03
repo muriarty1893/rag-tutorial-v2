@@ -1,1 +1,4 @@
+data/
 interaction_log.log
+__pycache__/
+*.py[cod]

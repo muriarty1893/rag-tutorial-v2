@@ -1,5 +1,10 @@
 # Project: Context-Supported AI Response System with RAG
 
+[![CI](https://github.com/muriarty1893/rag-tutorial-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/muriarty1893/rag-tutorial-v2/actions/workflows/ci.yml)
+![Python 3](https://img.shields.io/badge/python-3-3776ab?logo=python&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1c3c3c)
+![Ollama](https://img.shields.io/badge/Ollama-llama3.2-000000)
+
 ## Overview
 This project is a conversational AI application designed to answer user queries using a multilingual large language model (LLM) called **Llama 3.2**. The system leverages a combination of advanced natural language processing (NLP) tools and a vector database to provide contextual, accurate, and efficient responses. The AI can maintain a history of conversations and use this history alongside relevant external documents to generate meaningful answers.
 
@@ -109,28 +114,31 @@ The Llama 3.2 collection of multilingual large language models (LLMs) is a colle
 
 ## Getting Started
 ### Prerequisites
-- Python 3.8 or later
-- Required Python packages (install via `pip install -r requirements.txt`):
-  - langchain
-  - nicegui
-  - chromadb
-  - PyPDF2
+- Python 3.9 or later
+- [Ollama](https://ollama.com) running locally, with the two models the code uses:
+  ```bash
+  ollama pull llama3.2      # answers and embeddings
+  ollama pull gemma2:2b     # the quick check that a question is about the documents
+  ```
+- The Python packages: `pip install -r requirements.txt`
 
 ### Running the Application
-1. **Populate the Database**:
-   - Place your PDF documents in the `data` directory.
-   - Run `populate_database.py` to process and store document embeddings.
+1. **Add documents and build the database.** Put PDF files in a `data/` folder (git-ignored) and run:
+   ```bash
+   python populate_database.py          # add new chunks to the Chroma database in chroma/
+   python populate_database.py --reset  # or start the database from scratch
+   ```
+   The admin page (step 3) can upload PDFs and rebuild the database too.
 
-2. **Start the Web Interface**:
-   - Run `ui_utils.py` to launch the NiceGUI-based web app.
-   - Access the app at `http://localhost:8080`.
+2. **Chat in the browser:** `python nice.py`, then open http://localhost:8080.
 
-3. **Command-Line Query**:
-   - Run `main.py` with a query argument:  
-     `python main.py "Your query here"`
+3. **Admin page:** `python admin.py`, then open http://localhost:8070 to upload PDFs and reset or rebuild the
+   database.
 
-4. **User Feedback**:
-   - Provide ratings or comments on responses directly from the web interface.
+4. **Tests:** `pytest test_rag.py` asks the live model two questions about the CV in the bundled database, so
+   it needs Ollama running and the models pulled.
+
+All questions and answers are written to `interaction_log.log` (git-ignored).
 
 ---
 
@@ -156,3 +164,10 @@ The Llama 3.2 collection of multilingual large language models (LLMs) is a colle
 
 ## Contact
 For questions, suggestions, or contributions, feel free to reach out at ekerinfo@gmail.com.
+
+---
+
+## Authors and license
+
+Written by [muriarty1893](https://github.com/muriarty1893) and [berky5596](https://github.com/berky5596).
+No license has been granted, so all rights are reserved by the authors; please ask before reusing the code.
